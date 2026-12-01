@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 import sqlite3
 
-def dict_factory(cursor, row):                      # ← NUEVO
+def dict_factory(cursor, row):                      
     d = {}
     for idx, col in enumerate(cursor.description):
         d[col[0]] = row[idx]
@@ -20,7 +20,7 @@ def home():
 @app.get("/api/v1/resources/books/all")
 def get_all():
     connection = sqlite3.connect('data/books.db')
-    connection.row_factory = dict_factory           # ← NUEVO
+    connection.row_factory = dict_factory           
     cursor = connection.cursor()
     select_books = "SELECT * FROM books"
     result = cursor.execute(select_books).fetchall()
@@ -45,7 +45,7 @@ def filter_table(id: int | None = None, published: int | None = None, author: st
         to_filter.append(author)
     query = query[:-4] + ";"
     connection = sqlite3.connect('data/books.db')
-    connection.row_factory = dict_factory           # ← NUEVO
+    connection.row_factory = dict_factory           
     cursor = connection.cursor()
     result = cursor.execute(query, to_filter).fetchall()
     connection.close()
@@ -54,7 +54,7 @@ def filter_table(id: int | None = None, published: int | None = None, author: st
 @app.get("/api/v1/resources/books/{author}")
 def get_by_author(author: str):
     connection = sqlite3.connect('data/books.db')
-    connection.row_factory = dict_factory           # ← NUEVO
+    connection.row_factory = dict_factory           
     cursor = connection.cursor()
     select_books = "SELECT * FROM books WHERE author=?"
     result = cursor.execute(select_books, (author,)).fetchall()
